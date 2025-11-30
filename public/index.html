@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VideoGrabber - YouTube Backup Tool</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">
+          <span class="logo-icon">🎬</span>
+          <h1>VideoGrabber</h1>
+        </div>
+        <p class="tagline">Your personal YouTube backup solution</p>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- Stats Section -->
+      <section class="stats-section" id="statsSection">
+        <div class="stat-card">
+          <div class="stat-label">Total Videos</div>
+          <div class="stat-value" id="totalVideos">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Storage Used</div>
+          <div class="stat-value" id="storageUsed">0 GB</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Downloaded</div>
+          <div class="stat-value" id="completedCount">0</div>
+        </div>
+      </section>
+
+      <!-- Download Section -->
+      <section class="download-section card">
+        <h2>Download Video</h2>
+        <div class="input-group">
+          <input 
+            type="text" 
+            id="youtubeUrl" 
+            placeholder="Paste YouTube URL here..." 
+            class="input-field"
+          >
+          <button onclick="app.downloadVideo()" class="btn btn-primary">
+            <span>📥 Download</span>
+          </button>
+        </div>
+        
+        <div class="options">
+          <label class="checkbox-label">
+            <input type="checkbox" id="audioOnly" class="checkbox">
+            <span>Audio Only (MP3)</span>
+          </label>
+        </div>
+
+        <div id="downloadStatus" class="status-message"></div>
+      </section>
+
+      <!-- Tabs Navigation -->
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="library">📚 Video Library</button>
+        <button class="tab-btn" data-tab="history">📋 Download History</button>
+      </div>
+
+      <!-- Video Library Tab -->
+      <section id="library-tab" class="tab-content active">
+        <div class="library-header">
+          <h2>Your Video Collection</h2>
+          <div class="search-box">
+            <input 
+              type="text" 
+              id="searchInput" 
+              placeholder="Search videos..." 
+              class="search-input"
+              onkeyup="app.filterVideos()"
+            >
+          </div>
+        </div>
+
+        <div id="videoList" class="video-list">
+          <div class="empty-state">
+            <p>📭 No videos yet. Start by downloading one!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- History Tab -->
+      <section id="history-tab" class="tab-content">
+        <h2>Download History</h2>
+        <div id="historyList" class="history-list">
+          <div class="empty-state">
+            <p>📭 No history yet</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Video Details Modal -->
+    <div id="videoModal" class="modal">
+      <div class="modal-content">
+        <span class="modal-close" onclick="app.closeModal()">&times;</span>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
